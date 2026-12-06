@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mini red</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="salir()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    <p class="app-saludo">Hola, {{ sesion.usuario()?.nombre }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="publicar()" novalidate>
+      <textarea class="app-campo" rows="3" placeholder="¿Qué quieres compartir?" formControlName="texto"></textarea>
+      @if (errorPublicar(); as mensaje) {
+        <p class="app-error">{{ mensaje }}</p>
+      }
+      <button class="app-boton" type="submit" [disabled]="publicando()">
+        {{ publicando() ? 'Publicando...' : 'Publicar' }}
+      </button>
+    </form>
+
+    <div class="app-tabs">
+      <button type="button" [class.activa]="filtro() === 'todas'" (click)="cambiarFiltro('todas')">Todas</button>
+      <button type="button" [class.activa]="filtro() === 'mias'" (click)="cambiarFiltro('mias')">Mías</button>
+    </div>
+
+    @if (error(); as mensaje) {
+      <p class="app-vacio">{{ mensaje }}</p>
+      <button type="button" class="app-enlace" (click)="cargar(true)">Reintentar</button>
+    } @else if (cargando() && items().length === 0) {
+      <p class="app-vacio">Cargando...</p>
+    } @else if (items().length === 0) {
+      <p class="app-vacio">No hay publicaciones todavía.</p>
+    }
+
+    @for (p of items(); track p.id_publicacion) {
+      <a class="app-post" [routerLink]="['/publicacion', p.id_publicacion]">
+        <strong>{{ p.autor }}</strong>
+        <p>{{ p.texto }}</p>
+        <small>
+          {{ p.comentarios_count }} {{ p.comentarios_count === 1 ? 'comentario' : 'comentarios' }} · {{ p.fecha }}
+        </small>
+      </a>
+    }
+
+    @if (hayMas()) {
+      <button type="button" class="app-enlace" [disabled]="cargando()" (click)="cargar(false)">Cargar más</button>
+    }
+  </div>
+</ion-content>

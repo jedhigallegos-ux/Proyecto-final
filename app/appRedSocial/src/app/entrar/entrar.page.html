@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mini red</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    <h1 class="app-subtitulo">{{ modo() === 'registro' ? 'Crear cuenta' : 'Entrar' }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <label class="app-etiqueta" for="nombre">Nombre</label>
+      <input id="nombre" class="app-campo" type="text" autocomplete="username" formControlName="nombre" />
+
+      <label class="app-etiqueta" for="contrasena">Contraseña</label>
+      <input id="contrasena" class="app-campo" type="password" autocomplete="current-password" formControlName="contrasena" />
+
+      @if (modo() === 'registro') {
+        <label class="app-etiqueta" for="fecha">Fecha de nacimiento (opcional)</label>
+        <input id="fecha" class="app-campo" type="date" formControlName="fecha_nacimiento" />
+      }
+
+      @if (error(); as mensaje) {
+        <p class="app-error">{{ mensaje }}</p>
+      }
+
+      <button class="app-boton" type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Enviando...' : modo() === 'registro' ? 'Crear cuenta' : 'Entrar' }}
+      </button>
+    </form>
+
+    <button type="button" class="app-enlace" (click)="cambiarModo()">
+      {{ modo() === 'registro' ? 'Ya tengo cuenta' : 'Crear una cuenta' }}
+    </button>
+  </div>
+</ion-content>

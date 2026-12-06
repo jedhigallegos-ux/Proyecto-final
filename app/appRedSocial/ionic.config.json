@@ -1,0 +1,7 @@
+{
+  "name": "appRedSocial",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

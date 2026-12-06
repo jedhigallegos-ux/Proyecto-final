@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/feed" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (error(); as mensaje) {
+      <p class="app-vacio">{{ mensaje }}</p>
+    }
+
+    @if (publicacion(); as p) {
+      <article class="app-post">
+        <strong>{{ p.autor }}</strong>
+        <p>{{ p.texto }}</p>
+        <small>{{ p.fecha }}</small>
+      </article>
+
+      @if (esMia()) {
+        <button type="button" class="app-enlace" (click)="eliminar()">Eliminar publicación</button>
+      }
+
+      <h2 class="app-subtitulo">Comentarios ({{ p.comentarios?.length ?? 0 }})</h2>
+
+      @for (c of p.comentarios ?? []; track c.id_comentario) {
+        <div class="app-comentario">
+          <strong>{{ c.autor }}</strong>
+          <p>{{ c.texto }}</p>
+          <small>{{ c.fecha }}</small>
+        </div>
+      } @empty {
+        <p class="app-vacio">Aún no hay comentarios.</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="comentar()" novalidate>
+        <textarea class="app-campo" rows="2" placeholder="Escribe un comentario" formControlName="texto"></textarea>
+        @if (errorComentario(); as mensaje) {
+          <p class="app-error">{{ mensaje }}</p>
+        }
+        <button class="app-boton" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando...' : 'Comentar' }}
+        </button>
+      </form>
+    }
+  </div>
+</ion-content>

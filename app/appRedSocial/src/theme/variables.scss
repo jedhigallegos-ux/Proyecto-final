@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+
+  --app-bg: #ffffff;
+  --app-text: #1a1a1b;
+  --app-muted: #6b7280;
+  --app-border: #d9dce1;
+  --app-danger: #b42318;
+
+  --app-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --ion-font-family: var(--app-font);
+  --ion-background-color: var(--app-bg);
+  --ion-background-color-rgb: 255, 255, 255;
+  --ion-text-color: var(--app-text);
+  --ion-text-color-rgb: 26, 26, 27;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root.md,
+  :root.ios {
+    --app-bg: #121212;
+    --app-text: #f1f3f5;
+    --app-muted: #aab2bd;
+    --app-border: #343a46;
+    --app-danger: #f87171;
+
+    --ion-background-color: var(--app-bg);
+    --ion-background-color-rgb: 18, 18, 18;
+    --ion-text-color: var(--app-text);
+    --ion-text-color-rgb: 241, 243, 245;
+  }
+}
